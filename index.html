@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI 隨身理解器</title>
+<meta name="theme-color" content="#050812">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="理解器">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang HK",sans-serif;background:#f2f2f7;color:#111;padding:calc(18px + env(safe-area-inset-top)) 18px calc(104px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:auto}.date{color:#8e8e93;font-weight:600}.top{display:flex;justify-content:space-between;align-items:flex-end}h1{font-size:38px;letter-spacing:-.04em;margin:4px 0 18px}.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 50px rgba(0,0,0,.10),inset 0 1px 0 #fff;border-radius:28px}
+.viewfinder{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#24304d,#050812 68%);color:white;min-height:390px;padding:22px;text-align:center}
+.viewfinder:before,.viewfinder:after{content:"";position:absolute;width:54px;height:54px;border-color:rgba(255,255,255,.85);border-style:solid}.viewfinder:before{left:18px;top:18px;border-width:3px 0 0 3px;border-radius:18px 0 0}.viewfinder:after{right:18px;bottom:18px;border-width:0 3px 3px 0;border-radius:0 0 18px}
+.focus{width:150px;height:150px;border:2px solid rgba(255,255,255,.75);border-radius:28px;margin:28px auto 18px;display:grid;place-items:center;animation:breathe 2.4s ease-in-out infinite;overflow:hidden}.focus img{width:100%;height:100%;object-fit:cover;display:none}@keyframes breathe{50%{transform:scale(1.035);border-color:#fff}}
+.shutter{width:82px;height:82px;border-radius:50%;border:5px solid white;background:conic-gradient(#ff5f6d,#ffc371,#7CFC9B,#4fc3f7,#b388ff,#ff5f6d);box-shadow:0 0 34px rgba(120,160,255,.75);cursor:pointer}.shutter:active{transform:scale(.94)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;background:rgba(255,255,255,.16);color:white;backdrop-filter:blur(16px);cursor:pointer}.btn.dark{background:#111;color:white}.btn.light{background:white;color:#111}
+.card{padding:20px;margin-top:16px}.card h2{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}.muted{color:#6e6e73;line-height:1.55}.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff3cd;color:#7a5200;font-weight:700;font-size:13px}
+textarea,input{width:100%;border:0;border-radius:18px;padding:15px;font:inherit;background:rgba(118,118,128,.12);color:inherit}textarea{min-height:84px;resize:vertical}
+.result{display:none}.result section{border-top:1px solid rgba(60,60,67,.14);padding:14px 0}.result h3{margin:0 0 6px}.confidence{font-weight:800;color:#b26a00}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 28px));display:flex;padding:7px;border-radius:999px;z-index:5}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:999px;font-weight:700;color:#6e6e73}.tabs button.active{background:rgba(255,255,255,.9);color:#111;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.page{display:none}.page.active{display:block}.list{overflow:hidden}.item{display:flex;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid rgba(60,60,67,.12);background:rgba(255,255,255,.72)}.item:last-child{border:0}.small{font-size:13px;color:#8e8e93}.danger{color:#ff3b30}.switch{width:52px;height:32px;border-radius:999px;background:#34c759;position:relative;flex:none}.switch:after{content:"";position:absolute;width:28px;height:28px;background:white;border-radius:50%;right:2px;top:2px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+@media(prefers-color-scheme:dark){body{background:#000;color:#fff}.glass{background:rgba(28,28,30,.72);border-color:rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}.muted,.small{color:#aeaeb2}.item{background:rgba(28,28,30,.72)}.tabs button.active{background:rgba(72,72,74,.95);color:white}.btn.dark{background:white;color:#111}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<section id="home" class="page active">
+<div class="top"><div><div class="date" id="date"></div><h1>理解器</h1></div><span class="badge">示範版</span></div>
+<div class="glass viewfinder">
+<div>見到唔明嘅嘢，影低佢</div>
+<div class="focus"><span id="focusText">對準物件<br>菜單・告示・文件</span><img id="preview" alt="相片預覽"></div>
+<input id="photo" type="file" accept="image/*" capture="environment" hidden>
+<button class="shutter" id="shoot" aria-label="影相理解"></button>
+<p class="muted" style="color:#d7dbe6">低像素貼士：行近啲、撳一下對焦、避反光、開閃光燈</p>
+<div class="row"><button class="btn" id="upload">上載相</button><button class="btn" id="voice">講一句</button></div>
+</div>
+
+<div class="glass card">
+<h2>或者打一句</h2>
+<textarea id="question" placeholder="例如：冷氣閃橙燈係咩意思？"></textarea>
+<p class="row" style="justify-content:flex-start"><button class="btn dark" id="ask">生成理解卡</button><button class="btn light" id="enhance">裁切增強</button></p>
+<p class="muted" id="quality">未有相片。公開示範版未接真 AI，唔會用 Anders token，冇私人 API key。</p>
+</div>
+
+<article class="glass card result" id="result">
+<span class="badge">本地示範・未接真 AI</span>
+<h2 id="rTitle" style="margin-top:12px"></h2>
+<section><h3>係乜</h3><p class="muted" id="rWhat"></p></section>
+<section><h3>留意</h3><p class="muted" id="rCare"></p></section>
+<section><h3>下一步</h3><p class="muted" id="rNext"></p></section>
+<p>信心：<span class="confidence" id="rConf"></span></p>
+<div class="row" style="justify-content:flex-start"><button class="btn dark" id="remember">確認記低</button><button class="btn light" id="again">再影一張</button></div>
+</article>
+
+<div class="glass card">
+<h2>加入 iPhone 主畫面</h2>
+<p class="muted">用 Safari 開呢頁 → 撳分享掣 →「加入主畫面」→ 加入。之後撳主畫面圖示，全屏當 App 用。</p>
+<p class="muted">今日額度：本地示範無限；雲端深度理解 0/10（未接通）。</p>
+</div>
+</section>
+
+<section id="memory" class="page">
+<div class="date">個人記憶</div><h1>記得嘅事</h1>
+<input id="search" placeholder="搜尋記憶">
+<div class="glass list" id="memories" style="margin-top:16px"></div>
+</section>
+
+<section id="settings" class="page">
+<div class="date">設定</div><h1>設定</h1>
+<div class="glass list">
+<div class="item"><div><b>免費核心</b><div class="small">影相、本地記憶、基本理解示範</div></div><span>使用中</span></div>
+<div class="item"><div><b>進階版</b><div class="small">無限深度分析、家庭記憶、同步（展示）</div></div><span>未解鎖</span></div>
+<div class="item"><div><b>邀請碼自己人模式</b><div class="small">正式雲端 AI 只俾自己人，保護額度</div></div><span>概念</span></div>
+<div class="item"><div><b>連接自己 Muse</b><div class="small">用自己額度；只經官方授權，唔好貼密碼／token</div></div><span>未開放</span></div>
+<div class="item"><div><b>確認先記低</b><div class="small">AI 推測唔會自動變事實</div></div><div class="switch"></div></div>
+<div class="item"><div><b>私隱</b><div class="small">記憶存呢部手機本地，可刪</div></div><button class="danger" id="clear" style="border:0;background:none;font-weight:700">清除</button></div>
+</div>
+<div class="glass card"><h2>安裝教學</h2><p class="muted">Safari 分享 → 加入主畫面。離線可開基本殼；真 AI 理解要網絡同正式後台。</p></div>
+</section>
+</main>
+
+<nav class="glass tabs">
+<button data-page="home" class="active">理解</button>
+<button data-page="memory">記憶</button>
+<button data-page="settings">設定</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+$('date').textContent=new Intl.DateTimeFormat('zh-HK',{month:'long',day:'numeric',weekday:'long'}).format(new Date());
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(b.dataset.page).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo({top:0,behavior:'smooth'})});
+let imgData='',lastCard=null;
+$('shoot').onclick=()=>$('photo').click();$('upload').onclick=()=>$('photo').click();
+$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgData=r.result;$('preview').src=imgData;$('preview').style.display='block';$('focusText').style.display='none';const im=new Image();im.onload=()=>{$('quality').textContent=`相片 ${im.width}×${im.height}。${im.width<900?'像素偏低，建議行近補影近鏡；細字同金額唔好亂估。':'像素足夠做示範檢查。'}`;makeCard('相片入面嘅物件')};im.src=imgData};r.readAsDataURL(f)};
+$('enhance').onclick=()=>{$('preview').style.filter='contrast(1.18) saturate(1.08) brightness(1.05)';$('quality').textContent='已做裁切預覽同對比／銳化感增強。睇唔清嘅細字仍要補影。'};
+$('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('呢個瀏覽器暫時唔支援語音輸入，請打一句。');return}const r=new SR();r.lang='yue-Hant-HK';r.onresult=e=>{$('question').value=e.results[0][0].transcript;makeCard($('question').value)};r.start()};
+$('ask').onclick=()=>makeCard($('question').value.trim()||'眼前嘅嘢');
+function makeCard(q){
+ const high=/藥|文件|金額|日期|合約|身份證/.test(q);
+ lastCard={title:q,what:`呢個係關於「${q}」嘅本地示範理解。正式版會由真 AI 睇相／聽句子，再用廣東話詳細解釋。`,care:high?'涉及高風險資料，未確認前唔好照做；請補影近鏡核對藥名、金額或日期。':'留意光線、反光同細字；唔肯定就補影近鏡，唔好亂估。',next:'下一步：確認內容啱唔啱，啱先撳「確認記低」存入個人記憶。',conf:imgData?'部分推測':'睇唔清',time:new Date().toLocaleString('zh-HK')};
+ $('rTitle').textContent=lastCard.title;$('rWhat').textContent=lastCard.what;$('rCare').textContent=lastCard.care;$('rNext').textContent=lastCard.next;$('rConf').textContent=lastCard.conf;$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+}
+function load(){try{return JSON.parse(localStorage.getItem('understander-memories')||'[]')}catch{return[]}}
+function save(a){localStorage.setItem('understander-memories',JSON.stringify(a));render()}
+function render(){const q=$('search').value||'';const a=load().filter(x=>x.title.includes(q));$('memories').innerHTML=a.length?a.map((x,i)=>`<div class="item"><div><b>${x.title}</b><div class="small">${x.time}・${x.conf}</div></div><button data-del="${i}" class="danger" style="border:0;background:none;font-weight:700">刪</button></div>`).join(''):'<div class="item"><div><b>未有記憶</b><div class="small">確認理解卡後會存喺呢度</div></div></div>';
+document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=load();a.splice(+b.dataset.del,1);save(a)})}
+$('remember').onclick=()=>{if(!lastCard)return;const a=load();a.unshift(lastCard);save(a);alert('已記低，存喺呢部手機。')};
+$('again').onclick=()=>$('photo').click();$('search').oninput=render;$('clear').onclick=()=>{localStorage.removeItem('understander-memories');render();alert('已清除本地記憶。')};render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
