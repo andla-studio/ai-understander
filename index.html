@@ -212,7 +212,7 @@ textarea{min-height:78px;resize:vertical}
  <div class="section"><h2>你記住嘅嘢</h2><span id="homeCount"></span></div>
  <div id="homeTimeline"></div>
 
- <div class="section" id="captureSec"><h2>影低，就明</h2><span>示範版</span></div>
+ <div class="section" id="captureSec"><h2>影低，就明</h2><span id="quotaLabel">今日免費理解 10 次</span></div>
  <div class="viewfinder" id="vf">
   <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
   <div class="vf-title">見到唔明嘅嘢，影低佢</div>
@@ -243,11 +243,11 @@ textarea{min-height:78px;resize:vertical}
   <div class="row" style="justify-content:flex-start">
    <button class="primary" id="ask">生成理解卡</button>
   </div>
-  <p class="muted" id="quality">未有相片。公開示範版未接真 AI，唔會用 Anders token，冇私人 API key。</p>
+  <p class="muted" id="quality">未有相片。免費理解經第三方 AI 處理，唔好影敏感資料。</p>
  </div>
 
  <article class="panel result" id="result">
-  <span class="badge">本地示範・未接真 AI</span>
+  <span class="badge" id="resultBadge">AI 理解</span>
   <h2 id="rTitle" style="margin-top:14px"></h2>
   <section><h3>係乜</h3><p id="rWhat"></p></section>
   <section><h3>留意</h3><p id="rCare"></p></section>
@@ -262,7 +262,7 @@ textarea{min-height:78px;resize:vertical}
  <div class="section"><h2>主畫面</h2></div>
  <div class="grouplist">
   <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 15v4a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-4"/></svg></span><span class="grow"><b>加入 iPhone 主畫面</b><small>Safari 分享 → 加入主畫面 → 加入，全屏當 App 用</small></span></div>
-  <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><span class="grow"><b>今日額度</b><small>本地示範無限；雲端深度理解 0/10（未接通）</small></span><span class="val">示範</span></div>
+  <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><span class="grow"><b>今日額度</b><small id="quotaText">免費深度理解每日 10 次，本地記憶無限</small></span><span class="val" id="quotaVal">10</span></div>
  </div>
 </section>
 
@@ -289,13 +289,13 @@ textarea{min-height:78px;resize:vertical}
 
  <div class="section"><h2>方案</h2></div>
  <div class="grouplist">
-  <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="grow"><b>免費核心</b><small>影相、本地記憶、基本理解示範</small></span><span class="val">使用中</span></div>
+  <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="grow"><b>免費核心</b><small>影相理解、本地記憶，每日 10 次免費</small></span><span class="val">使用中</span></div>
   <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg></span><span class="grow"><b>進階版</b><small>無限深度分析、家庭記憶、同步（展示）</small></span><span class="val">未解鎖</span><svg class="ic chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
  </div>
 
  <div class="section"><h2>AI 額度</h2></div>
  <div class="grouplist">
-  <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="grow"><b>邀請碼自己人模式</b><small>正式雲端 AI 只俾自己人，保護額度</small></span><span class="val">概念</span></div>
+  <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="grow"><b>免費 AI 池</b><small>下載即用，唔使註冊；每日 10 次，用完等聽日</small></span><span class="val">使用中</span></div>
   <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="grow"><b>連接自己 Muse</b><small>用自己額度；只經官方授權，唔好貼密碼／token</small></span><span class="val">未開放</span></div>
  </div>
 
@@ -303,9 +303,10 @@ textarea{min-height:78px;resize:vertical}
  <div class="grouplist">
   <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></span><span class="grow"><b>確認先記低</b><small>AI 推測唔會自動變事實</small></span><span class="val">開</span></div>
   <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span><span class="grow"><b>本地記憶</b><small>存呢部手機，可隨時清除</small></span><button class="danger" id="clear">清除</button></div>
+  <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="grow"><b>免費 AI 私隱</b><small>免費理解會經第三方 AI 處理，相片／文字會傳去供應商，個別免費服務可能用內容改進產品。唔好影身份證、銀行卡、密碼等敏感資料。個人記憶只存手機本地。</small></span></div>
  </div>
 
- <div class="panel"><h2>安裝教學</h2><p class="muted">Safari 分享 → 加入主畫面。離線可開基本殼；真 AI 理解要網絡同正式後台。公開示範版未接真 AI，唔用 Anders token。</p></div>
+ <div class="panel"><h2>安裝教學</h2><p class="muted">Safari 分享 → 加入主畫面。離線可開基本殼；AI 理解要網絡，免費經第三方 AI 處理，唔好影敏感資料。</p></div>
 </section>
 </main>
 
@@ -344,16 +345,33 @@ function applyImg(){const p=$('preview');p.style.transform='scale('+($('zoom').v
 $('zoom').oninput=applyImg;
 $('enhanceBtn').onclick=()=>{enhanced=!enhanced;$('enhanceBtn').textContent=enhanced?'取消增強':'增強清晰度';applyImg()};
 $('resetImg').onclick=()=>{$('zoom').value=100;enhanced=false;$('enhanceBtn').textContent='增強清晰度';applyImg()};
-function onPhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgData=r.result;const p=$('preview');p.src=imgData;p.style.display='block';$('focusText').style.display='none';document.querySelector('.scan').style.display='none';$('enhance').style.display='block';$('zoom').value=100;enhanced=false;applyImg();const im=new Image();im.onload=()=>{const low=im.width<900;$('quality').textContent='相片 '+im.width+'×'+im.height+'。'+(low?'像素偏低，建議行近補影近鏡；細字同金額唔好亂估。可用上面裁切放大睇清楚。':'像素足夠做示範檢查。');makeCard('相片入面嘅物件')};im.src=imgData};r.readAsDataURL(f)}
+function onPhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgData=r.result;const p=$('preview');p.src=imgData;p.style.display='block';$('focusText').style.display='none';document.querySelector('.scan').style.display='none';$('enhance').style.display='block';$('zoom').value=100;enhanced=false;applyImg();const im=new Image();im.onload=()=>{const low=im.width<900;$('quality').textContent='相片 '+im.width+'×'+im.height+'。'+(low?'像素偏低，建議行近補影近鏡；細字同金額唔好亂估。可用上面裁切放大睇清楚。':'像素足夠，理解緊…');makeCard('相片入面嘅物件')};im.src=imgData};r.readAsDataURL(f)}
 $('photo').onchange=onPhoto;$('photoLib').onchange=onPhoto;
 function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('呢個瀏覽器暫時唔支援語音輸入，請打一句。');return}const r=new SR();r.lang='yue-Hant-HK';r.onresult=e=>{$('question').value=e.results[0][0].transcript;makeCard($('question').value)};r.onerror=()=>alert('聽唔清，請再講一次或者打一句。');r.start()}
 $('voice').onclick=voice;
 $('ask').onclick=()=>makeCard($('question').value.trim()||'眼前嘅嘢');
-function makeCard(q){
- const high=/藥|文件|金額|日期|合約|身份證/.test(q);
- lastCard={title:q,what:'呢個係關於「'+q+'」嘅本地示範理解。正式版會由真 AI 睇相／聽句子，再用廣東話詳細解釋係乜。',care:high?'涉及高風險資料，未確認前唔好照做；請補影近鏡核對藥名、金額或日期。':'留意光線、反光同細字；唔肯定就補影近鏡，唔好亂估。',next:'確認內容啱唔啱，啱先撳「確認記低」存入個人記憶。',conf:imgData?'部分推測':'睇唔清',time:new Date().toLocaleString('zh-HK')};
- $('rTitle').textContent=lastCard.title;$('rWhat').textContent=lastCard.what;$('rCare').textContent=lastCard.care;$('rNext').textContent=lastCard.next;$('rConf').textContent=lastCard.conf;
- const res=$('result');res.style.display='block';res.scrollIntoView({behavior:'smooth'});
+const GATEWAY='https://ai-understander-gateway.andersho0904.workers.dev';
+function deviceId(){try{let id=localStorage.getItem('understander-device-id');if(!id){id=(crypto.randomUUID?crypto.randomUUID():'dev-'+Date.now()+'-'+Math.random().toString(16).slice(2));localStorage.setItem('understander-device-id',id)}return id}catch(e){return 'dev-anon'}}
+function showQuota(q){if(!q)return;const r=q.remaining;try{localStorage.setItem('understander-quota',JSON.stringify(q))}catch(e){}$('quotaLabel').textContent='今日免費理解剩 '+r+' 次';$('quotaText').textContent='免費深度理解今日已用 '+q.used+'/'+q.limit+'，本地記憶無限';$('quotaVal').textContent=r}
+try{const q=JSON.parse(localStorage.getItem('understander-quota')||'null');if(q)showQuota(q)}catch(e){}
+function showCard(card,badge){lastCard=card;$('resultBadge').textContent=badge;$('rTitle').textContent=card.title;$('rWhat').textContent=card.what;$('rCare').textContent=card.care;$('rNext').textContent=card.next;$('rConf').textContent=card.conf;const res=$('result');res.style.display='block';res.scrollIntoView({behavior:'smooth'})}
+function localCard(q,reason){const high=/藥|文件|金額|日期|合約|身份證/.test(q);return{title:q,what:'呢個係關於「'+q+'」嘅本地示範理解'+(reason?'（'+reason+'）':'')+'。',care:high?'涉及高風險資料，未確認前唔好照做；請補影近鏡核對。':'留意光線、反光同細字；唔肯定就補影近鏡，唔好亂估。',next:'確認內容啱唔啱，啱先撳「確認記低」。',conf:imgData?'部分推測':'睇唔清',time:new Date().toLocaleString('zh-HK')}}
+async function makeCard(q){
+ $('ask').disabled=true;$('ask').textContent='理解緊…';$('quality').textContent='AI 理解緊，免費額度每日 10 次…';
+ try{
+  const body={deviceId:deviceId(),text:q};if(imgData)body.image=imgData;
+  const r=await fetch(GATEWAY+'/v1/understand',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  if(d.deviceId)try{localStorage.setItem('understander-device-id',d.deviceId)}catch(e){}
+  if(d.quota)showQuota(d.quota);
+  if(r.status===429||d.error==='quota_exceeded'){showCard(localCard(q,'今日免費額度用完，聽日再試'),'額度用完・本地示範');$('quality').textContent='今日免費理解額度用完，聽日重置；本地記憶照用。';return}
+  if(!r.ok||!d.card)throw new Error(d.error||('HTTP '+r.status));
+  showCard({title:d.card.title||q,what:d.card.what||'',care:d.card.care||'',next:d.card.next||'',conf:d.card.confidence||'中',time:new Date().toLocaleString('zh-HK')},'AI 理解・免費池');
+  $('quality').textContent='理解完成。今日剩 '+(d.quota?d.quota.remaining:'?')+' 次免費額度。';
+ }catch(e){
+  showCard(localCard(q,'AI 暫時連唔到'),'本地示範・AI 連接失敗');
+  $('quality').textContent='AI 暫時連唔到（'+e.message+'），已顯示本地示範；檢查網絡再試。';
+ }finally{$('ask').disabled=false;$('ask').textContent='生成理解卡'}
 }
 function load(){try{return JSON.parse(localStorage.getItem('understander-memories')||'[]')}catch(e){return[]}}
 function save(a){localStorage.setItem('understander-memories',JSON.stringify(a));render()}
@@ -385,6 +403,7 @@ $('remember').onclick=()=>{if(!lastCard)return;const a=load();a.unshift(lastCard
 $('search').oninput=render;
 $('clear').onclick=()=>{localStorage.removeItem('understander-memories');render();alert('已清除本地記憶。')};
 render();
+try{if(!localStorage.getItem('understander-privacy-ack')){alert('私隱提示：免費理解會經第三方 AI 處理，相片／文字會傳去供應商，個別免費服務可能用內容改進產品。唔好影身份證、銀行卡、密碼等敏感資料。個人記憶只存呢部手機本地，你確認先會記低。');localStorage.setItem('understander-privacy-ack','1')}}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
