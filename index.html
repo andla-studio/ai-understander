@@ -196,6 +196,7 @@ textarea{min-height:78px;resize:vertical}
 .shootpill .ring{width:24px;height:24px;border-radius:50%;flex:none;background:conic-gradient(#ff5f6d,#ffc371,#7cfc9b,#4fc3f7,#b388ff,#ff5f6d);-webkit-mask:radial-gradient(circle,transparent 55%,#000 56%);mask:radial-gradient(circle,transparent 55%,#000 56%)}
 @media(max-width:380px){.shootpill{padding:0 15px;font-size:15px}h1{font-size:33px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.result p{font-size:20px;line-height:1.65}.result h2{font-size:30px;line-height:1.3}.keybig{display:none;font-size:38px;font-weight:800;line-height:1.25;letter-spacing:-.02em;margin:10px 0 4px;word-break:break-word}
 </style>
 </head>
 <body>
@@ -229,7 +230,7 @@ textarea{min-height:78px;resize:vertical}
  </div>
  <article class="panel result" id="result">
   <span class="badge" id="resultBadge">AI 理解</span>
-  <h2 id="rTitle" style="margin-top:14px"></h2>
+  <h2 id="rTitle" style="margin-top:14px"></h2><div class="keybig" id="rKey"></div>
   <section><h3>係乜</h3><p id="rWhat"></p></section>
   <section><h3>留意</h3><p id="rCare"></p></section>
   <section><h3>下一步</h3><p id="rNext"></p></section>
@@ -268,6 +269,12 @@ textarea{min-height:78px;resize:vertical}
    <span class="seg" id="themeSeg">
     <button data-theme-val="auto">系統</button><button data-theme-val="light">光</button><button data-theme-val="dark">暗</button>
    </span></div>
+ </div>
+
+ <div class="section"><h2>答案詳細程度</h2></div>
+ <div class="grouplist">
+  <div class="gitem"><span class="grow"><b>詳細程度</b><small>簡潔適合老人家：短句大字；詳細會講多啲</small></span>
+   <span class="seg" id="modeSeg"><button data-mode-val="simple">簡潔</button><button data-mode-val="detail">詳細</button></span></div>
  </div>
 
  <div class="section"><h2>方案</h2></div>
@@ -315,6 +322,10 @@ $('date').textContent=new Intl.DateTimeFormat('zh-HK',{month:'long',day:'numeric
 function applyTheme(t){document.documentElement.dataset.theme=t;document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.themeVal===t))}
 applyTheme(document.documentElement.dataset.theme||'auto');
 document.querySelectorAll('#themeSeg button').forEach(b=>b.onclick=()=>{const t=b.dataset.themeVal;try{localStorage.setItem('understander-theme',t)}catch(e){}applyTheme(t)});
+function detailMode(){try{return localStorage.getItem('understander-mode')==='detail'?'detail':'simple'}catch(e){return 'simple'}}
+function applyMode(m){document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.modeVal===m))}
+applyMode(detailMode());
+document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('understander-mode',b.dataset.modeVal)}catch(e){}applyMode(b.dataset.modeVal)});
 /* 分頁 */
 function moveThumb(){const b=document.querySelector('.tabbar button.active'),t=$('thumb');if(!b)return;t.style.left=b.offsetLeft+'px';t.style.width=b.offsetWidth+'px'}
 function goPage(p){$('actionDock').style.display=p==='home'?'grid':'none';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(moveThumb)}
@@ -331,7 +342,7 @@ $('upload').onclick=upload;$('again').onclick=shoot;
 $('typeBtn').onclick=()=>{goPage('home');const a=$('askPanel');a.style.display=a.style.display==='none'?'block':'none';if(a.style.display==='block'){a.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('question').focus(),350)}};
 function applyImg(){const p=$('preview');p.style.transform='scale('+($('zoom').value/100)+')';p.style.filter='contrast(1.08)';$('zoomVal').textContent=$('zoom').value+'%'}
 $('zoom').oninput=applyImg;
-function onPhoto(e){const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const max=1280,sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.88);URL.revokeObjectURL(url);$('preview').src=imgData;$('previewRow').style.display='flex';$('enhance').style.display='block';$('zoom').value=100;applyImg();$('quality').textContent='相片 '+im.width+'×'+im.height+(im.width<900?'，像素偏低，細字唔好亂估。':'，AI 理解緊…');makeCard('請按類別詳細理解呢張相：生物講品種特徵狀態習性留意；物品講係咩有咩用，可以使用就講使用方式；文件講重點期限下一步；食物講成分保存；如此類推，唔准空泛。')};im.src=url}
+function onPhoto(e){const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const max=1280,sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.88);URL.revokeObjectURL(url);$('preview').src=imgData;$('previewRow').style.display='flex';$('enhance').style.display='block';$('zoom').value=100;applyImg();$('quality').textContent='相片 '+im.width+'×'+im.height+(im.width<900?'，像素偏低，細字唔好亂估。':'，AI 理解緊…');makeCard('理解呢張相')};im.src=url}
 $('photo').onchange=onPhoto;$('photoLib').onchange=onPhoto;
 function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('呢個瀏覽器暫時唔支援語音輸入，請打一句。');return}const r=new SR();r.lang='yue-Hant-HK';r.onresult=e=>{$('question').value=e.results[0][0].transcript;makeCard($('question').value)};r.onerror=()=>alert('聽唔清，請再講一次或者打一句。');r.start()}
 $('voice').onclick=voice;
@@ -340,19 +351,20 @@ const GATEWAY='https://ai-understander-gateway.andersho0904.workers.dev';
 function deviceId(){try{let id=localStorage.getItem('understander-device-id');if(!id){id=(crypto.randomUUID?crypto.randomUUID():'dev-'+Date.now()+'-'+Math.random().toString(16).slice(2));localStorage.setItem('understander-device-id',id)}return id}catch(e){return 'dev-anon'}}
 function showQuota(q){if(!q)return;const r=q.remaining;try{localStorage.setItem('understander-quota',JSON.stringify(q))}catch(e){}$('quotaLabel').textContent='今日免費理解剩 '+r+' 次';$('quotaText').textContent='免費深度理解今日已用 '+q.used+'/'+q.limit+'，本地記憶無限';$('quotaVal').textContent=r}
 try{const q=JSON.parse(localStorage.getItem('understander-quota')||'null');if(q)showQuota(q)}catch(e){}
-function showCard(card,badge){lastCard=card;$('resultBadge').textContent=badge;$('rTitle').textContent=card.title;$('rWhat').textContent=card.what;$('rCare').textContent=card.care;$('rNext').textContent=card.next;$('rConf').textContent=card.conf;const res=$('result');res.style.display='block';res.scrollIntoView({behavior:'smooth'})}
+function extractKey(card){if(card.key)return card.key;const t=(card.title||'')+' '+(card.what||'')+' '+(card.care||'');const m=t.match(/(?:HK\$|\$|港幣)\s?[\d,]+(?:\.\d+)?|\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?|\d{1,2}月\d{1,2}日|\d+(?:\.\d+)?\s?(?:mg|毫克|ml|毫升)/i);return m?m[0]:''}
+function showCard(card,badge){card.key=extractKey(card);lastCard=card;const k=$('rKey');k.textContent=card.key;k.style.display=card.key?'block':'none';$('resultBadge').textContent=badge;$('rTitle').textContent=card.title;$('rWhat').textContent=card.what;$('rCare').textContent=card.care;$('rNext').textContent=card.next;$('rConf').textContent=card.conf;const res=$('result');res.style.display='block';res.scrollIntoView({behavior:'smooth'})}
 function localCard(q,reason){const high=/藥|文件|金額|日期|合約|身份證/.test(q);return{title:q,what:'呢個係關於「'+q+'」嘅本地示範理解'+(reason?'（'+reason+'）':'')+'。',care:high?'涉及高風險資料，未確認前唔好照做；請補影近鏡核對。':'留意光線、反光同細字；唔肯定就補影近鏡，唔好亂估。',next:'確認內容啱唔啱，啱先撳「確認記低」。',conf:imgData?'部分推測':'睇唔清',time:new Date().toLocaleString('zh-HK')}}
 async function makeCard(q){
  $('ask').disabled=true;$('ask').textContent='理解緊…';$('quality').textContent='AI 理解緊，免費額度每日 10 次…';
  try{
-  const body={deviceId:deviceId(),text:q};if(imgData)body.image=imgData;
+  const body={deviceId:deviceId(),text:q,mode:detailMode()};if(imgData)body.image=imgData;
   const r=await fetch(GATEWAY+'/v1/understand',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
   const d=await r.json().catch(()=>({}));
   if(d.deviceId)try{localStorage.setItem('understander-device-id',d.deviceId)}catch(e){}
   if(d.quota)showQuota(d.quota);
   if(r.status===429||d.error==='quota_exceeded'){showCard(localCard(q,'今日免費額度用完，聽日再試'),'額度用完・本地示範');$('quality').textContent='今日免費理解額度用完，聽日重置；本地記憶照用。';return}
   if(!r.ok||!d.card)throw new Error(d.error||('HTTP '+r.status));
-  showCard({title:d.card.title||q,what:d.card.what||'',care:d.card.care||'',next:d.card.next||'',conf:d.card.confidence||'中',time:new Date().toLocaleString('zh-HK')},'AI 理解・免費池');
+  showCard({key:d.card.key||'',title:d.card.title||q,what:d.card.what||'',care:d.card.care||'',next:d.card.next||'',conf:d.card.confidence||'中',time:new Date().toLocaleString('zh-HK')},'AI 理解・免費池');
   $('quality').textContent='理解完成。今日剩 '+(d.quota?d.quota.remaining:'?')+' 次免費額度。';
  }catch(e){
   showCard(localCard(q,'AI 暫時連唔到'),'本地示範・AI 連接失敗');
