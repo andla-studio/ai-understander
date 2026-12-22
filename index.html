@@ -71,7 +71,7 @@ body{margin:0;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF
  radial-gradient(40% 24% at 12% 88%,var(--glow2),transparent 74%),
  linear-gradient(170deg,var(--bg),var(--bg));
  filter:blur(28px);transform:scale(1.1)}
-.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(196px + env(safe-area-inset-bottom))}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(118px + env(safe-area-inset-bottom))}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:.5px solid var(--glass-brd);box-shadow:var(--glass-shadow)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.6,.36,1),background .25s,opacity .25s}
 button:active{transform:scale(.965)}
@@ -173,12 +173,11 @@ textarea{min-height:78px;resize:vertical}
 .seg button{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--thumb);color:var(--text);box-shadow:0 3px 10px rgba(20,26,34,.14),inset 0 1px 0 rgba(255,255,255,.6)}
 .page{display:none}.page.active{display:block;animation:rise .5s cubic-bezier(.2,1.35,.36,1)}
-/* 四粒順手大掣：貼近底部安全區，拇指區固定 */
-.actiondock{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:8px;padding:8px;border-radius:28px}
-.actiondock button{min-height:68px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:700;color:var(--text);background:var(--inner);border:.5px solid var(--glass-brd)}
-.actiondock button svg{width:25px;height:25px}
-.actiondock button.main{background:var(--primary);color:var(--primary-text)}
-.actiondock button:active{transform:scale(.96)}
+/* 次要細掣：上載／講／打，放理解區附近，唔搶主掣 */
+.subactions{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
+.subactions button{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:700;color:var(--text);background:var(--glass);border:.5px solid var(--glass-brd);box-shadow:var(--glass-shadow);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%)}
+.subactions button svg{width:18px;height:18px}
+.subactions button:active{transform:scale(.96)}
 .previewrow{display:none;align-items:center;gap:12px;margin-top:14px;border-radius:22px;padding:12px}
 .previewrow img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
 .previewrow .grow{flex:1;min-width:0}
@@ -219,6 +218,11 @@ textarea{min-height:78px;resize:vertical}
  </div>
 
  <div class="section"><h2>影低，就明</h2><span id="quotaLabel">今日免費理解 10 次</span></div>
+ <div class="subactions" aria-label="其他理解方式">
+  <button id="upload"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg>上載相</button>
+  <button id="voice"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>講一句</button>
+  <button id="typeBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h8"/></svg>打一句</button>
+ </div>
  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
  <input id="photoLib" type="file" accept="image/*" hidden>
  <div class="glass previewrow" id="previewRow"><img id="preview" alt="相片預覽"><span class="grow"><b style="display:block">相片已揀好</b><span class="muted" id="quality">AI 理解緊…</span></span></div>
@@ -300,12 +304,6 @@ textarea{min-height:78px;resize:vertical}
 </section>
 </main>
 
-<div class="glass actiondock" id="actionDock">
- <button class="main" id="shoot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.5"/></svg>影相</button>
- <button id="upload"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg>上載相</button>
- <button id="voice"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>講一句</button>
- <button id="typeBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h8"/></svg>打一句</button>
-</div>
 <div class="dock">
  <nav class="glass tabbar" id="tabbar">
   <span class="thumb" id="thumb"></span>
@@ -313,6 +311,7 @@ textarea{min-height:78px;resize:vertical}
   <button data-page="memory"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>記憶</button>
   <button data-page="settings"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg>設定</button>
  </nav>
+ <button class="shootpill" id="shoot" aria-label="影相理解"><span class="ring" aria-hidden="true"></span>影相理解</button>
 </div>
 
 <script>
@@ -328,7 +327,7 @@ applyMode(detailMode());
 document.querySelectorAll('#modeSeg button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('understander-mode',b.dataset.modeVal)}catch(e){}applyMode(b.dataset.modeVal)});
 /* 分頁 */
 function moveThumb(){const b=document.querySelector('.tabbar button.active'),t=$('thumb');if(!b)return;t.style.left=b.offsetLeft+'px';t.style.width=b.offsetWidth+'px'}
-function goPage(p){$('actionDock').style.display=p==='home'?'grid':'none';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(moveThumb)}
+function goPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(moveThumb)}
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 window.addEventListener('resize',moveThumb);requestAnimationFrame(moveThumb);setTimeout(moveThumb,300);
 $('toolSearch').onclick=()=>{goPage('memory');setTimeout(()=>$('search').focus(),400)};
