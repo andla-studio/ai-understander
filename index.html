@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI 隨身理解器</title>
-<meta name="theme-color" content="#050812">
+<meta name="theme-color" content="#1c2b33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="理解器">
@@ -12,105 +12,300 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <style>
-*{box-sizing:border-box}html{color-scheme:light dark}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang HK",sans-serif;background:#f2f2f7;color:#111;padding:calc(18px + env(safe-area-inset-top)) 18px calc(104px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
-.wrap{max-width:560px;margin:auto}.date{color:#8e8e93;font-weight:600}.top{display:flex;justify-content:space-between;align-items:flex-end}h1{font-size:38px;letter-spacing:-.04em;margin:4px 0 18px}.glass{background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75);box-shadow:0 18px 50px rgba(0,0,0,.10),inset 0 1px 0 #fff;border-radius:28px}
-.viewfinder{position:relative;overflow:hidden;background:radial-gradient(circle at 50% 35%,#24304d,#050812 68%);color:white;min-height:390px;padding:22px;text-align:center}
-.viewfinder:before,.viewfinder:after{content:"";position:absolute;width:54px;height:54px;border-color:rgba(255,255,255,.85);border-style:solid}.viewfinder:before{left:18px;top:18px;border-width:3px 0 0 3px;border-radius:18px 0 0}.viewfinder:after{right:18px;bottom:18px;border-width:0 3px 3px 0;border-radius:0 0 18px}
-.focus{width:150px;height:150px;border:2px solid rgba(255,255,255,.75);border-radius:28px;margin:28px auto 18px;display:grid;place-items:center;animation:breathe 2.4s ease-in-out infinite;overflow:hidden}.focus img{width:100%;height:100%;object-fit:cover;display:none}@keyframes breathe{50%{transform:scale(1.035);border-color:#fff}}
-.shutter{width:82px;height:82px;border-radius:50%;border:5px solid white;background:conic-gradient(#ff5f6d,#ffc371,#7CFC9B,#4fc3f7,#b388ff,#ff5f6d);box-shadow:0 0 34px rgba(120,160,255,.75);cursor:pointer}.shutter:active{transform:scale(.94)}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:700;background:rgba(255,255,255,.16);color:white;backdrop-filter:blur(16px);cursor:pointer}.btn.dark{background:#111;color:white}.btn.light{background:white;color:#111}
-.card{padding:20px;margin-top:16px}.card h2{margin:0 0 8px;font-size:22px;letter-spacing:-.02em}.muted{color:#6e6e73;line-height:1.55}.badge{display:inline-block;padding:5px 10px;border-radius:999px;background:#fff3cd;color:#7a5200;font-weight:700;font-size:13px}
-textarea,input{width:100%;border:0;border-radius:18px;padding:15px;font:inherit;background:rgba(118,118,128,.12);color:inherit}textarea{min-height:84px;resize:vertical}
-.result{display:none}.result section{border-top:1px solid rgba(60,60,67,.14);padding:14px 0}.result h3{margin:0 0 6px}.confidence{font-weight:800;color:#b26a00}
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 28px));display:flex;padding:7px;border-radius:999px;z-index:5}.tabs button{flex:1;border:0;background:transparent;padding:11px;border-radius:999px;font-weight:700;color:#6e6e73}.tabs button.active{background:rgba(255,255,255,.9);color:#111;box-shadow:0 4px 18px rgba(0,0,0,.12)}
-.page{display:none}.page.active{display:block}.list{overflow:hidden}.item{display:flex;justify-content:space-between;gap:14px;padding:16px 18px;border-bottom:1px solid rgba(60,60,67,.12);background:rgba(255,255,255,.72)}.item:last-child{border:0}.small{font-size:13px;color:#8e8e93}.danger{color:#ff3b30}.switch{width:52px;height:32px;border-radius:999px;background:#34c759;position:relative;flex:none}.switch:after{content:"";position:absolute;width:28px;height:28px;background:white;border-radius:50%;right:2px;top:2px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-@media(prefers-color-scheme:dark){body{background:#000;color:#fff}.glass{background:rgba(28,28,30,.72);border-color:rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}.muted,.small{color:#aeaeb2}.item{background:rgba(28,28,30,.72)}.tabs button.active{background:rgba(72,72,74,.95);color:white}.btn.dark{background:white;color:#111}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+body{margin:0;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang HK","Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#22343a}
+/* 全屏模糊背景：抽象柔和色塊，模擬家居 App 相片背景透出 */
+.bg{position:fixed;inset:-60px;z-index:0;background:
+ radial-gradient(55% 38% at 18% 8%,rgba(168,199,205,.95),transparent 70%),
+ radial-gradient(50% 34% at 88% 16%,rgba(94,122,128,.9),transparent 72%),
+ radial-gradient(62% 42% at 72% 52%,rgba(196,164,138,.85),transparent 70%),
+ radial-gradient(48% 36% at 12% 68%,rgba(88,116,84,.9),transparent 72%),
+ radial-gradient(70% 46% at 50% 102%,rgba(58,72,78,.95),transparent 75%),
+ linear-gradient(165deg,#5d767c 0%,#8aa3a4 26%,#b8a894 52%,#6d7f72 76%,#33454c 100%);
+ filter:blur(38px) saturate(1.25);transform:scale(1.15)}
+.bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,22,.34),rgba(10,18,22,.06) 30%,rgba(10,18,22,.10) 62%,rgba(8,14,17,.42))}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(118px + env(safe-area-inset-bottom))}
+/* 液態玻璃通用 */
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));
+ -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+ border:.5px solid rgba(255,255,255,.38);
+ box-shadow:0 18px 44px rgba(6,14,18,.30),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.18)}
+.darkglass{background:linear-gradient(150deg,rgba(38,48,52,.62),rgba(24,32,36,.55) 55%,rgba(40,50,52,.58));
+ -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+ border:.5px solid rgba(255,255,255,.22);
+ box-shadow:0 16px 38px rgba(6,14,18,.28),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:active{transform:scale(.965)}
+button{transition:transform .35s cubic-bezier(.2,1.6,.36,1),background .25s}
+/* 頂部右上膠囊工具列 */
+.toolbar{display:flex;justify-content:flex-end;margin-bottom:26px}
+.toolcapsule{display:flex;align-items:center;gap:4px;padding:7px 10px;border-radius:999px}
+.toolcapsule button{width:52px;height:40px;display:grid;place-items:center;border-radius:999px}
+.toolcapsule button:active{background:rgba(255,255,255,.18)}
+.toolcapsule svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.015em;margin:0 0 20px;text-shadow:0 2px 22px rgba(0,0,0,.28)}
+.date{font-size:15px;font-weight:600;color:rgba(255,255,255,.78);margin-bottom:4px}
+/* 橫向膠囊狀態掣 */
+.pills{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px 8px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;display:flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;text-align:left}
+.pill .ic{width:30px;height:30px;display:grid;place-items:center}
+.pill svg{width:27px;height:27px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill b{display:block;font-size:16px;font-weight:700;line-height:1.15}
+.pill span{display:block;font-size:14px;color:rgba(255,255,255,.72);line-height:1.2}
+/* 區段標題 */
+.section{display:flex;align-items:center;gap:5px;margin:30px 0 14px;font-size:24px;font-weight:800;letter-spacing:-.01em;text-shadow:0 1px 14px rgba(0,0,0,.25)}
+.section svg{width:17px;height:17px;stroke:rgba(255,255,255,.65);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
+/* 場景橫向卡 */
+.scenes{display:flex;gap:12px;overflow-x:auto;padding:2px 20px 8px;margin:0 -20px;scrollbar-width:none}
+.scenes::-webkit-scrollbar{display:none}
+.scene{flex:none;width:212px;height:84px;border-radius:26px;display:flex;align-items:center;gap:14px;padding:0 20px;text-align:left;font-size:19px;font-weight:700}
+.scene svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scene.on{background:linear-gradient(150deg,#fff,#f2f2f4);color:#1c1c1e;border-color:rgba(255,255,255,.9)}
+.scene.on svg{stroke:#ff9500}
+/* 常用項目雙欄卡 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:28px;padding:18px;min-height:118px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.tile .disc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.tile .disc svg{width:29px;height:29px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile small{display:block;font-size:15px;color:rgba(255,255,255,.72);font-weight:500}
+.tile b{display:block;font-size:19px;font-weight:700;line-height:1.25}
+.tile .st{display:block;font-size:16px;color:rgba(255,255,255,.72)}
+.tile.on{background:linear-gradient(150deg,#ffffff,#f0f0f3);color:#1c1c1e}
+.tile.on small,.tile.on .st{color:#6e6e73}
+.tile.on .disc{background:#ffcc02;box-shadow:0 6px 18px rgba(255,204,2,.45)}
+.tile.on .disc svg{stroke:#fff}
+/* 取景器 */
+.viewfinder{position:relative;border-radius:32px;overflow:hidden;padding:24px 20px 22px;text-align:center;background:linear-gradient(160deg,rgba(16,24,30,.72),rgba(10,16,22,.62));-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);border:.5px solid rgba(255,255,255,.26);box-shadow:0 22px 50px rgba(6,14,18,.36),inset 0 1px 0 rgba(255,255,255,.36)}
+.corner{position:absolute;width:44px;height:44px;border:3px solid rgba(255,255,255,.92)}
+.c-tl{left:16px;top:16px;border-right:0;border-bottom:0;border-radius:16px 0 0 0}
+.c-tr{right:16px;top:16px;border-left:0;border-bottom:0;border-radius:0 16px 0 0}
+.c-bl{left:16px;bottom:16px;border-right:0;border-top:0;border-radius:0 0 0 16px}
+.c-br{right:16px;bottom:16px;border-left:0;border-top:0;border-radius:0 0 16px 0}
+.focus{position:relative;width:168px;height:168px;margin:20px auto 16px;border:2px solid rgba(255,206,0,.95);border-radius:24px;display:grid;place-items:center;overflow:hidden;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03)}}
+.focus img{width:100%;height:100%;object-fit:cover;display:none}
+.focus span{font-size:15px;line-height:1.5;color:rgba(255,255,255,.85);padding:12px}
+.scan{position:absolute;left:10%;right:10%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#7dd8ff,#fff,#ff9de2,transparent);box-shadow:0 0 14px rgba(125,216,255,.9);animation:scan 2.8s ease-in-out infinite}
+@keyframes scan{0%,100%{top:12%}50%{top:86%}}
+.vf-title{font-size:19px;font-weight:700}
+.vf-sub{font-size:14px;color:rgba(255,255,255,.72);line-height:1.55;margin:14px 6px 0}
+.shutter{position:relative;width:84px;height:84px;border-radius:50%;margin-top:8px;background:radial-gradient(circle at 50% 50%,#fff 0 52%,transparent 53%)}
+.shutter:before{content:"";position:absolute;inset:0;border-radius:50%;padding:5px;background:conic-gradient(#ff5f6d,#ffc371,#7cfc9b,#4fc3f7,#b388ff,#ff5f6d);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 16px rgba(140,170,255,.85));animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.chipbtn{padding:12px 20px;border-radius:999px;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.chipbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chipbtn.white{background:#fff;color:#1c1c1e;box-shadow:0 10px 26px rgba(0,0,0,.24),inset 0 1px 0 #fff}
+/* 輸入同結果卡 */
+.panel{border-radius:30px;padding:22px;margin-top:14px}
+.panel h2{margin:0 0 12px;font-size:22px;font-weight:800;letter-spacing:-.01em}
+textarea,input[type=text],input[type=search]{width:100%;border:.5px solid rgba(255,255,255,.22);border-radius:20px;padding:15px 17px;font:inherit;font-size:17px;background:rgba(10,16,20,.34);color:#fff;outline:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+textarea{min-height:82px;resize:vertical}
+::placeholder{color:rgba(255,255,255,.52)}
+.muted{color:rgba(255,255,255,.76);line-height:1.6;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(255,204,2,.92);color:#4a3800;font-weight:800;font-size:13px}
+.result{display:none;animation:rise .55s cubic-bezier(.2,1.35,.36,1)}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.98)}}
+.result section{border-top:.5px solid rgba(255,255,255,.20);padding:15px 0 4px}
+.result h3{margin:0 0 5px;font-size:16px;color:rgba(255,255,255,.66);font-weight:700}
+.result p{margin:0 0 10px;line-height:1.62;font-size:16px}
+.conf{font-weight:800;color:#ffd60a}
+/* inset grouped list */
+.grouplist{border-radius:28px;overflow:hidden}
+.gitem{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:.5px solid rgba(255,255,255,.16);text-align:left;width:100%}
+.gitem:last-child{border-bottom:0}
+.gicon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 12px rgba(0,0,0,.22)}
+.gicon svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gitem .grow{flex:1;min-width:0}
+.gitem b{display:block;font-size:17px;font-weight:600}
+.gitem small{display:block;font-size:14px;color:rgba(255,255,255,.68);line-height:1.4}
+.gitem .val{color:rgba(255,255,255,.72);font-size:16px;flex:none}
+.gitem .chev{width:14px;height:14px;stroke:rgba(255,255,255,.5);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.switch{width:52px;height:32px;border-radius:999px;background:#34c759;position:relative;flex:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.switch:after{content:"";position:absolute;width:28px;height:28px;background:#fff;border-radius:50%;right:2px;top:2px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.danger{color:#ff6961;font-weight:700;font-size:16px;flex:none}
+.page{display:none}.page.active{display:block;animation:rise .5s cubic-bezier(.2,1.35,.36,1)}
+/* 底部液態玻璃浮動分頁列 */
+.tabbar{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 44px));display:flex;padding:6px;border-radius:999px}
+.tabbar button{flex:1;padding:9px 4px 7px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:rgba(255,255,255,.92);position:relative;z-index:1}
+.tabbar svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .thumb{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(150deg,rgba(28,36,40,.78),rgba(18,26,30,.72));border:.5px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(0,0,0,.3);transition:left .5s cubic-bezier(.2,1.45,.36,1),width .5s cubic-bezier(.2,1.45,.36,1)}
+.tabbar button.active{color:#ff9f0a}
+@media(min-width:700px){h1{font-size:46px}}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 <main class="wrap">
+
 <section id="home" class="page active">
-<div class="top"><div><div class="date" id="date"></div><h1>理解器</h1></div><span class="badge">示範版</span></div>
-<div class="glass viewfinder">
-<div>見到唔明嘅嘢，影低佢</div>
-<div class="focus"><span id="focusText">對準物件<br>菜單・告示・文件</span><img id="preview" alt="相片預覽"></div>
-<input id="photo" type="file" accept="image/*" capture="environment" hidden>
-<button class="shutter" id="shoot" aria-label="影相理解"></button>
-<p class="muted" style="color:#d7dbe6">低像素貼士：行近啲、撳一下對焦、避反光、開閃光燈</p>
-<div class="row"><button class="btn" id="upload">上載相</button><button class="btn" id="voice">講一句</button></div>
-</div>
+ <div class="toolbar"><div class="glass toolcapsule">
+  <button id="toolVoice" aria-label="講一句"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button>
+  <button id="toolAdd" aria-label="影相"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="toolMore" aria-label="更多"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="#fff" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></button>
+ </div></div>
 
-<div class="glass card">
-<h2>或者打一句</h2>
-<textarea id="question" placeholder="例如：冷氣閃橙燈係咩意思？"></textarea>
-<p class="row" style="justify-content:flex-start"><button class="btn dark" id="ask">生成理解卡</button><button class="btn light" id="enhance">裁切增強</button></p>
-<p class="muted" id="quality">未有相片。公開示範版未接真 AI，唔會用 Anders token，冇私人 API key。</p>
-</div>
+ <div class="date" id="date"></div>
+ <h1>AI 隨身理解器</h1>
 
-<article class="glass card result" id="result">
-<span class="badge">本地示範・未接真 AI</span>
-<h2 id="rTitle" style="margin-top:12px"></h2>
-<section><h3>係乜</h3><p class="muted" id="rWhat"></p></section>
-<section><h3>留意</h3><p class="muted" id="rCare"></p></section>
-<section><h3>下一步</h3><p class="muted" id="rNext"></p></section>
-<p>信心：<span class="confidence" id="rConf"></span></p>
-<div class="row" style="justify-content:flex-start"><button class="btn dark" id="remember">確認記低</button><button class="btn light" id="again">再影一張</button></div>
-</article>
+ <div class="pills">
+  <button class="darkglass pill" data-go="shoot"><span class="ic"><svg viewBox="0 0 24 24" stroke="#64d2ff"><path d="M4 8h9a3 3 0 1 0-3-3M3 12h13a3 3 0 1 1-3 3M4 16h7"/></svg></span><span><b>影相理解</b><span>見到就影低</span></span></button>
+  <button class="darkglass pill" data-go="voice"><span class="ic"><svg viewBox="0 0 24 24" stroke="#ffd60a"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>講一句</b><span>唔使打字</span></span></button>
+  <button class="darkglass pill" data-go="memory"><span class="ic"><svg viewBox="0 0 24 24" stroke="#30d5c8"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>個人記憶</b><span id="memCount">存喺手機</span></span></button>
+  <button class="darkglass pill" data-go="settings"><span class="ic"><svg viewBox="0 0 24 24" stroke="#bf5af2"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span><b>示範版</b><span>未接真 AI</span></span></button>
+ </div>
 
-<div class="glass card">
-<h2>加入 iPhone 主畫面</h2>
-<p class="muted">用 Safari 開呢頁 → 撳分享掣 →「加入主畫面」→ 加入。之後撳主畫面圖示，全屏當 App 用。</p>
-<p class="muted">今日額度：本地示範無限；雲端深度理解 0/10（未接通）。</p>
-</div>
+ <div class="section">場景 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ <div class="scenes" id="scenes">
+  <button class="darkglass scene on" data-scene="菜單・告示・文件"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg>日常</button>
+  <button class="darkglass scene" data-scene="電器・燈號・型號"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg>電器</button>
+  <button class="darkglass scene" data-scene="藥物・標籤・日期"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg>健康</button>
+  <button class="darkglass scene" data-scene="旅行・路牌・餐牌"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>旅行</button>
+ </div>
+
+ <div class="section">常用項目</div>
+ <div class="grid">
+  <button class="darkglass tile on" id="tileShoot"><span class="disc"><svg viewBox="0 0 24 24" stroke="#fff"><path d="M4 8a2 2 0 0 1 2-2h2l2-2.5h4L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span><small>相機</small><b>影相理解</b><span class="st">撳一下即影</span></span></button>
+  <button class="darkglass tile" id="tileUpload"><span class="disc"><svg viewBox="0 0 24 24" stroke="#ffd60a"><rect x="3.5" y="5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg></span><span><small>相簿</small><b>上載相</b><span class="st">揀現有相片</span></span></button>
+  <button class="darkglass tile" id="tileVoice"><span class="disc"><svg viewBox="0 0 24 24" stroke="#64d2ff"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span><small>語音</small><b>講一句</b><span class="st">廣東話提問</span></span></button>
+  <button class="darkglass tile" id="tileAsk"><span class="disc"><svg viewBox="0 0 24 24" stroke="#30d5c8"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></span><span><small>文字</small><b>打一句</b><span class="st">直接問</span></span></button>
+ </div>
+
+ <div class="section">理解器 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ <div class="viewfinder" id="vf">
+  <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+  <div class="vf-title">見到唔明嘅嘢，影低佢</div>
+  <div class="focus"><span class="scan"></span><span id="focusText">對準物件<br>菜單・告示・文件</span><img id="preview" alt="相片預覽"></div>
+  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+  <input id="photoLib" type="file" accept="image/*" hidden>
+  <button class="shutter" id="shoot" aria-label="影相理解"></button>
+  <p class="vf-sub">低像素貼士：行近啲、撳一下對焦、避反光、開閃光燈。<br>細字、藥名、金額睇唔清唔會亂估。</p>
+  <div class="row">
+   <button class="glass chipbtn" id="upload"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg>上載相</button>
+   <button class="glass chipbtn" id="voice"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>講一句</button>
+   <button class="glass chipbtn" id="enhance">裁切增強</button>
+  </div>
+ </div>
+
+ <div class="darkglass panel" id="askPanel">
+  <h2>或者打一句</h2>
+  <textarea id="question" placeholder="例如：冷氣閃橙燈係咩意思？"></textarea>
+  <div class="row" style="justify-content:flex-start">
+   <button class="chipbtn white" id="ask">生成理解卡</button>
+  </div>
+  <p class="muted" id="quality">未有相片。公開示範版未接真 AI，唔會用 Anders token，冇私人 API key。</p>
+ </div>
+
+ <article class="darkglass panel result" id="result">
+  <span class="badge">本地示範・未接真 AI</span>
+  <h2 id="rTitle" style="margin-top:14px"></h2>
+  <section><h3>係乜</h3><p id="rWhat"></p></section>
+  <section><h3>留意</h3><p id="rCare"></p></section>
+  <section><h3>下一步</h3><p id="rNext"></p></section>
+  <p>信心：<span class="conf" id="rConf"></span></p>
+  <div class="row" style="justify-content:flex-start">
+   <button class="chipbtn white" id="remember">確認記低</button>
+   <button class="glass chipbtn" id="again">再影一張</button>
+  </div>
+ </article>
+
+ <div class="section">主畫面 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ <div class="darkglass grouplist">
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#0a84ff,#5e5ce6)"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 15v4a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-4"/></svg></span><span class="grow"><b>加入 iPhone 主畫面</b><small>Safari 分享 → 加入主畫面 → 加入，全屏當 App 用</small></span></div>
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#30d158,#0a84ff)"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><span class="grow"><b>今日額度</b><small>本地示範無限；雲端深度理解 0/10（未接通）</small></span><span class="val">示範</span></div>
+ </div>
 </section>
 
 <section id="memory" class="page">
-<div class="date">個人記憶</div><h1>記得嘅事</h1>
-<input id="search" placeholder="搜尋記憶">
-<div class="glass list" id="memories" style="margin-top:16px"></div>
+ <div class="toolbar"><div class="glass toolcapsule">
+  <button data-go="shoot" aria-label="影相"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button data-go="settings" aria-label="設定"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="#fff" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></button>
+ </div></div>
+ <div class="date">個人記憶</div><h1>記得嘅事</h1>
+ <input type="search" id="search" placeholder="搜尋記憶">
+ <div class="section">已記低 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ <div class="darkglass grouplist" id="memories"></div>
+ <p class="muted" style="margin-top:16px">記憶只存呢部手機本地，你確認先會記低，隨時可刪。</p>
 </section>
 
 <section id="settings" class="page">
-<div class="date">設定</div><h1>設定</h1>
-<div class="glass list">
-<div class="item"><div><b>免費核心</b><div class="small">影相、本地記憶、基本理解示範</div></div><span>使用中</span></div>
-<div class="item"><div><b>進階版</b><div class="small">無限深度分析、家庭記憶、同步（展示）</div></div><span>未解鎖</span></div>
-<div class="item"><div><b>邀請碼自己人模式</b><div class="small">正式雲端 AI 只俾自己人，保護額度</div></div><span>概念</span></div>
-<div class="item"><div><b>連接自己 Muse</b><div class="small">用自己額度；只經官方授權，唔好貼密碼／token</div></div><span>未開放</span></div>
-<div class="item"><div><b>確認先記低</b><div class="small">AI 推測唔會自動變事實</div></div><div class="switch"></div></div>
-<div class="item"><div><b>私隱</b><div class="small">記憶存呢部手機本地，可刪</div></div><button class="danger" id="clear" style="border:0;background:none;font-weight:700">清除</button></div>
-</div>
-<div class="glass card"><h2>安裝教學</h2><p class="muted">Safari 分享 → 加入主畫面。離線可開基本殼；真 AI 理解要網絡同正式後台。</p></div>
+ <div class="toolbar"><div class="glass toolcapsule">
+  <button data-go="shoot" aria-label="影相"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button aria-label="更多"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="#fff" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="#fff" stroke="none"/></svg></button>
+ </div></div>
+ <div class="date">設定</div><h1>設定</h1>
+
+ <div class="section">方案 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ <div class="darkglass grouplist">
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#30d158,#248a3d)"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="grow"><b>免費核心</b><small>影相、本地記憶、基本理解示範</small></span><span class="val">使用中</span></div>
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#bf5af2,#5e5ce6)"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4z"/></svg></span><span class="grow"><b>進階版</b><small>無限深度分析、家庭記憶、同步（展示）</small></span><span class="val">未解鎖</span><svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ </div>
+
+ <div class="section">AI 額度 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ <div class="darkglass grouplist">
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#ff9f0a,#ff453a)"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span class="grow"><b>邀請碼自己人模式</b><small>正式雲端 AI 只俾自己人，保護額度</small></span><span class="val">概念</span></div>
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#64d2ff,#0a84ff)"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span class="grow"><b>連接自己 Muse</b><small>用自己額度；只經官方授權，唔好貼密碼／token</small></span><span class="val">未開放</span></div>
+ </div>
+
+ <div class="section">私隱 <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+ <div class="darkglass grouplist">
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#30d5c8,#0a84ff)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></span><span class="grow"><b>確認先記低</b><small>AI 推測唔會自動變事實</small></span><span class="switch"></span></div>
+  <div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#8e8e93,#48484a)"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></span><span class="grow"><b>本地記憶</b><small>存呢部手機，可隨時清除</small></span><button class="danger" id="clear">清除</button></div>
+ </div>
+
+ <div class="darkglass panel"><h2>安裝教學</h2><p class="muted">Safari 分享 → 加入主畫面。離線可開基本殼；真 AI 理解要網絡同正式後台。公開示範版未接真 AI，唔用 Anders token。</p></div>
 </section>
 </main>
 
-<nav class="glass tabs">
-<button data-page="home" class="active">理解</button>
-<button data-page="memory">記憶</button>
-<button data-page="settings">設定</button>
+<nav class="glass tabbar" id="tabbar">
+ <span class="thumb" id="thumb"></span>
+ <button data-page="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></svg>理解</button>
+ <button data-page="memory"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>記憶</button>
+ <button data-page="settings"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>設定</button>
 </nav>
 
 <script>
 const $=id=>document.getElementById(id);
 $('date').textContent=new Intl.DateTimeFormat('zh-HK',{month:'long',day:'numeric',weekday:'long'}).format(new Date());
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(b.dataset.page).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===b));window.scrollTo({top:0,behavior:'smooth'})});
+function moveThumb(){const b=document.querySelector('.tabbar button.active'),t=$('thumb');if(!b)return;t.style.left=b.offsetLeft+'px';t.style.width=b.offsetWidth+'px'}
+function goPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(moveThumb)}
+document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
+window.addEventListener('resize',moveThumb);requestAnimationFrame(moveThumb);setTimeout(moveThumb,300);
 let imgData='',lastCard=null;
-$('shoot').onclick=()=>$('photo').click();$('upload').onclick=()=>$('photo').click();
-$('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgData=r.result;$('preview').src=imgData;$('preview').style.display='block';$('focusText').style.display='none';const im=new Image();im.onload=()=>{$('quality').textContent=`相片 ${im.width}×${im.height}。${im.width<900?'像素偏低，建議行近補影近鏡；細字同金額唔好亂估。':'像素足夠做示範檢查。'}`;makeCard('相片入面嘅物件')};im.src=imgData};r.readAsDataURL(f)};
-$('enhance').onclick=()=>{$('preview').style.filter='contrast(1.18) saturate(1.08) brightness(1.05)';$('quality').textContent='已做裁切預覽同對比／銳化感增強。睇唔清嘅細字仍要補影。'};
-$('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('呢個瀏覽器暫時唔支援語音輸入，請打一句。');return}const r=new SR();r.lang='yue-Hant-HK';r.onresult=e=>{$('question').value=e.results[0][0].transcript;makeCard($('question').value)};r.start()};
+function shoot(){$('photo').click()}
+function upload(){$('photoLib').click()}
+$('shoot').onclick=shoot;$('tileShoot').onclick=shoot;$('toolAdd').onclick=shoot;
+$('upload').onclick=upload;$('tileUpload').onclick=upload;$('again').onclick=shoot;
+$('toolMore').onclick=()=>goPage('settings');
+$('tileAsk').onclick=()=>{$('askPanel').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('question').focus(),450)};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='shoot')shoot();else if(g==='voice')voice();else goPage(g)});
+document.querySelectorAll('#scenes .scene').forEach(b=>b.onclick=()=>{document.querySelectorAll('#scenes .scene').forEach(x=>x.classList.toggle('on',x===b));$('focusText').innerHTML='對準物件<br>'+b.dataset.scene;$('vf').scrollIntoView({behavior:'smooth'})});
+function onPhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgData=r.result;const p=$('preview');p.src=imgData;p.style.display='block';$('focusText').style.display='none';document.querySelector('.scan').style.display='none';const im=new Image();im.onload=()=>{const low=im.width<900;$('quality').textContent='相片 '+im.width+'×'+im.height+'。'+(low?'像素偏低，建議行近補影近鏡；細字同金額唔好亂估。':'像素足夠做示範檢查。');makeCard('相片入面嘅物件')};im.src=imgData};r.readAsDataURL(f)}
+$('photo').onchange=onPhoto;$('photoLib').onchange=onPhoto;
+$('enhance').onclick=()=>{const p=$('preview');p.style.filter='contrast(1.18) saturate(1.1) brightness(1.06)';p.style.transform='scale(1.35)';$('quality').textContent='已做裁切放大同對比增強。睇唔清嘅細字仍要補影近鏡。'};
+function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('呢個瀏覽器暫時唔支援語音輸入，請打一句。');return}const r=new SR();r.lang='yue-Hant-HK';r.onresult=e=>{$('question').value=e.results[0][0].transcript;makeCard($('question').value)};r.onerror=()=>alert('聽唔清，請再講一次或者打一句。');r.start()}
+$('voice').onclick=voice;$('tileVoice').onclick=voice;$('toolVoice').onclick=voice;
 $('ask').onclick=()=>makeCard($('question').value.trim()||'眼前嘅嘢');
 function makeCard(q){
  const high=/藥|文件|金額|日期|合約|身份證/.test(q);
- lastCard={title:q,what:`呢個係關於「${q}」嘅本地示範理解。正式版會由真 AI 睇相／聽句子，再用廣東話詳細解釋。`,care:high?'涉及高風險資料，未確認前唔好照做；請補影近鏡核對藥名、金額或日期。':'留意光線、反光同細字；唔肯定就補影近鏡，唔好亂估。',next:'下一步：確認內容啱唔啱，啱先撳「確認記低」存入個人記憶。',conf:imgData?'部分推測':'睇唔清',time:new Date().toLocaleString('zh-HK')};
- $('rTitle').textContent=lastCard.title;$('rWhat').textContent=lastCard.what;$('rCare').textContent=lastCard.care;$('rNext').textContent=lastCard.next;$('rConf').textContent=lastCard.conf;$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});
+ lastCard={title:q,what:'呢個係關於「'+q+'」嘅本地示範理解。正式版會由真 AI 睇相／聽句子，再用廣東話詳細解釋係乜。',care:high?'涉及高風險資料，未確認前唔好照做；請補影近鏡核對藥名、金額或日期。':'留意光線、反光同細字；唔肯定就補影近鏡，唔好亂估。',next:'確認內容啱唔啱，啱先撳「確認記低」存入個人記憶。',conf:imgData?'部分推測':'睇唔清',time:new Date().toLocaleString('zh-HK')};
+ $('rTitle').textContent=lastCard.title;$('rWhat').textContent=lastCard.what;$('rCare').textContent=lastCard.care;$('rNext').textContent=lastCard.next;$('rConf').textContent=lastCard.conf;
+ const res=$('result');res.style.display='block';res.scrollIntoView({behavior:'smooth'});
 }
-function load(){try{return JSON.parse(localStorage.getItem('understander-memories')||'[]')}catch{return[]}}
+function load(){try{return JSON.parse(localStorage.getItem('understander-memories')||'[]')}catch(e){return[]}}
 function save(a){localStorage.setItem('understander-memories',JSON.stringify(a));render()}
-function render(){const q=$('search').value||'';const a=load().filter(x=>x.title.includes(q));$('memories').innerHTML=a.length?a.map((x,i)=>`<div class="item"><div><b>${x.title}</b><div class="small">${x.time}・${x.conf}</div></div><button data-del="${i}" class="danger" style="border:0;background:none;font-weight:700">刪</button></div>`).join(''):'<div class="item"><div><b>未有記憶</b><div class="small">確認理解卡後會存喺呢度</div></div></div>';
-document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=load();a.splice(+b.dataset.del,1);save(a)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){const q=($('search').value||'').trim();const all=load();$('memCount').textContent=all.length?all.length+' 項已記低':'存喺手機';
+ const a=all.map((x,i)=>({x,i})).filter(o=>!q||o.x.title.includes(q));
+ $('memories').innerHTML=a.length?a.map(o=>'<div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#ff9f0a,#ff453a)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></span><span class="grow"><b>'+esc(o.x.title)+'</b><small>'+esc(o.x.time)+'・信心 '+esc(o.x.conf)+'</small></span><button data-del="'+o.i+'" class="danger">刪</button></div>').join('')
+ :'<div class="gitem"><span class="gicon" style="background:linear-gradient(150deg,#8e8e93,#48484a)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="grow"><b>未有記憶</b><small>確認理解卡後會存喺呢度</small></span></div>';
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const arr=load();arr.splice(+b.dataset.del,1);save(arr)})}
 $('remember').onclick=()=>{if(!lastCard)return;const a=load();a.unshift(lastCard);save(a);alert('已記低，存喺呢部手機。')};
-$('again').onclick=()=>$('photo').click();$('search').oninput=render;$('clear').onclick=()=>{localStorage.removeItem('understander-memories');render();alert('已清除本地記憶。')};render();
+$('search').oninput=render;
+$('clear').onclick=()=>{localStorage.removeItem('understander-memories');render();alert('已清除本地記憶。')};
+render();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
