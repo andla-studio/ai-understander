@@ -71,7 +71,7 @@ body{margin:0;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF
  radial-gradient(40% 24% at 12% 88%,var(--glow2),transparent 74%),
  linear-gradient(170deg,var(--bg),var(--bg));
  filter:blur(28px);transform:scale(1.1)}
-.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(118px + env(safe-area-inset-bottom))}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px calc(196px + env(safe-area-inset-bottom))}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:.5px solid var(--glass-brd);box-shadow:var(--glass-shadow)}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;transition:transform .35s cubic-bezier(.2,1.6,.36,1),background .25s,opacity .25s}
 button:active{transform:scale(.965)}
@@ -85,16 +85,16 @@ h1{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0
 .tools button:active{background:var(--inner)}
 .tools svg{width:20px;height:20px}
 /* 今日建議玻璃卡 */
-.today{border-radius:30px;padding:18px;position:relative;overflow:hidden}
-.today .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.today{border-radius:24px;padding:14px 16px;position:relative;overflow:hidden;display:flex;align-items:center;gap:12px}
+.today .row1{flex:none}
 .chip{display:inline-flex;padding:6px 13px;border-radius:999px;font-size:13px;font-weight:600;background:var(--inner);border:.5px solid var(--glass-brd);color:var(--muted)}
-.today .inner{background:var(--inner);border:.5px solid var(--glass-brd);border-radius:24px;padding:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-.today h2{margin:0 0 6px;font-size:23px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.today p{margin:0 0 18px;color:var(--muted);font-size:15px;line-height:1.55}
+.today .inner{flex:1;min-width:0}
+.today h2{margin:0 0 2px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.today p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.45}
 .primary{display:inline-flex;align-items:center;gap:7px;background:var(--primary);color:var(--primary-text);font-weight:700;font-size:16px;padding:13px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(20,26,34,.22),inset 0 1px 0 rgba(255,255,255,.25)}
 .primary svg{width:16px;height:16px}
 /* 區段 */
-.section{display:flex;align-items:baseline;justify-content:space-between;margin:28px 2px 13px}
+.section{display:flex;align-items:baseline;justify-content:space-between;margin:22px 2px 11px}
 .section h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
 .section span{color:var(--faint);font-size:14px;font-weight:500}
 /* 時間線記憶卡 */
@@ -112,7 +112,7 @@ h1{font-size:36px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0
 .tsub{font-size:14px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
 .tag{display:inline-flex;margin-top:9px;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--tag-orange-bg);color:var(--tag-orange)}
 .tag.blue{background:var(--tag-blue-bg);color:var(--tag-blue)}
-.empty{border-radius:26px;padding:24px 20px;text-align:center;color:var(--muted);line-height:1.6;font-size:15px;background:var(--card);border:.5px solid var(--glass-brd);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.empty{border-radius:22px;padding:16px 18px;text-align:center;color:var(--muted);line-height:1.6;font-size:15px;background:var(--card);border:.5px solid var(--glass-brd);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
 .empty b{display:block;color:var(--text);font-size:17px;margin-bottom:4px}
 /* 取景器 */
 .viewfinder{position:relative;border-radius:32px;overflow:hidden;padding:24px 20px 22px;text-align:center;color:#fff;background:linear-gradient(160deg,rgba(28,34,40,.88),rgba(16,20,25,.86));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:.5px solid rgba(255,255,255,.22);box-shadow:0 22px 50px rgba(10,14,18,.32),inset 0 1px 0 rgba(255,255,255,.3)}
@@ -153,7 +153,7 @@ textarea{min-height:78px;resize:vertical}
 @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.985)}}
 .result section{border-top:.5px solid var(--hair);padding:14px 0 3px}
 .result h3{margin:0 0 5px;font-size:15px;color:var(--muted);font-weight:700}
-.result p{margin:0 0 10px;line-height:1.62;font-size:16px}
+.result p{margin:0 0 10px;line-height:1.68;font-size:16.5px;overflow-wrap:anywhere}
 .conf{font-weight:800;color:var(--tag-orange)}
 /* 分組清單 */
 .grouplist{border-radius:28px;overflow:hidden;background:var(--card);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);border:.5px solid var(--glass-brd);box-shadow:var(--glass-shadow)}
@@ -173,7 +173,19 @@ textarea{min-height:78px;resize:vertical}
 .seg button{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--thumb);color:var(--text);box-shadow:0 3px 10px rgba(20,26,34,.14),inset 0 1px 0 rgba(255,255,255,.6)}
 .page{display:none}.page.active{display:block;animation:rise .5s cubic-bezier(.2,1.35,.36,1)}
-/* 底部玻璃 dock：分頁列 + 影相掣 */
+/* 四粒順手大掣：貼近底部安全區，拇指區固定 */
+.actiondock{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(82px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 24px));display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:8px;padding:8px;border-radius:28px}
+.actiondock button{min-height:68px;border-radius:21px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:700;color:var(--text);background:var(--inner);border:.5px solid var(--glass-brd)}
+.actiondock button svg{width:25px;height:25px}
+.actiondock button.main{background:var(--primary);color:var(--primary-text)}
+.actiondock button:active{transform:scale(.96)}
+.previewrow{display:none;align-items:center;gap:12px;margin-top:14px;border-radius:22px;padding:12px}
+.previewrow img{width:64px;height:64px;border-radius:16px;object-fit:cover;flex:none}
+.previewrow .grow{flex:1;min-width:0}
+.enhance2{display:none;margin-top:10px}
+.enhance2 label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.enhance2 input{width:100%;accent-color:var(--text)}
+/* 底部玻璃 dock：分頁列 */
 .dock{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(13px + env(safe-area-inset-bottom));width:min(520px,calc(100% - 28px));display:flex;gap:10px;align-items:stretch}
 .tabbar{flex:1;display:flex;padding:5px;border-radius:999px;position:relative}
 .tabbar button{flex:1;padding:7px 2px 6px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;color:var(--muted);position:relative;z-index:1}
@@ -196,56 +208,25 @@ textarea{min-height:78px;resize:vertical}
   <div><div class="date" id="date"></div><h1>理解器</h1></div>
   <div class="glass tools">
    <button id="toolSearch" aria-label="搜尋記憶"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></button>
-   <button id="toolSettings" aria-label="設定"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+   <button id="toolSettings" aria-label="設定"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg></button>
   </div>
  </header>
 
  <div class="glass today">
-  <div class="row1"><span class="chip">使用說明</span><span class="chip">今日建議</span></div>
-  <div class="inner">
-   <h2>影低說明書，我幫你記住重點</h2>
-   <p>影一次，下次問就知點用、幾時到期。</p>
-   <button class="primary" id="startBtn">開始理解 <svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
+  <span class="chip">今日建議</span>
+  <div class="inner"><h2>影低說明書，我幫你記住重點</h2><p>影一次，下次問就知點用、幾時到期。</p></div>
  </div>
 
- <div class="section"><h2>你記住嘅嘢</h2><span id="homeCount"></span></div>
- <div id="homeTimeline"></div>
-
- <div class="section" id="captureSec"><h2>影低，就明</h2><span id="quotaLabel">今日免費理解 10 次</span></div>
- <div class="viewfinder" id="vf">
-  <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-  <div class="vf-title">見到唔明嘅嘢，影低佢</div>
-  <div class="focus"><span class="scan"></span><span class="ft" id="focusText">對準物件<br>菜單・告示・文件</span><img id="preview" alt="相片預覽"></div>
-  <input id="photo" type="file" accept="image/*" capture="environment" hidden>
-  <input id="photoLib" type="file" accept="image/*" hidden>
-  <button class="shutter" id="shoot" aria-label="影相理解"></button>
-  <div style="font-weight:700;margin-top:7px">影相理解</div>
-  <p class="vf-sub">低像素貼士：行近啲、撳一下對焦、避反光、開閃光燈。<br>細字、藥名、金額睇唔清唔會亂估。</p>
-  <div class="row">
-   <button class="chipbtn" id="upload"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg>上載相</button>
-   <button class="chipbtn" id="voice"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>講一句</button>
-   <button class="chipbtn" id="typeBtn">打一句</button>
-  </div>
-  <div class="enhance" id="enhance">
-   <label>預覽裁切放大 <span id="zoomVal">100%</span></label>
-   <input type="range" id="zoom" min="100" max="260" value="100" aria-label="裁切放大">
-   <div class="row">
-    <button class="chipbtn" id="enhanceBtn">增強清晰度</button>
-    <button class="chipbtn" id="resetImg">還原</button>
-   </div>
-  </div>
- </div>
-
- <div class="panel" id="askPanel">
-  <h2>或者打一句</h2>
+ <div class="section"><h2>影低，就明</h2><span id="quotaLabel">今日免費理解 10 次</span></div>
+ <input id="photo" type="file" accept="image/*" capture="environment" hidden>
+ <input id="photoLib" type="file" accept="image/*" hidden>
+ <div class="glass previewrow" id="previewRow"><img id="preview" alt="相片預覽"><span class="grow"><b style="display:block">相片已揀好</b><span class="muted" id="quality">AI 理解緊…</span></span></div>
+ <div class="enhance2" id="enhance"><label>預覽放大 <span id="zoomVal">100%</span></label><input type="range" id="zoom" min="100" max="200" value="100" aria-label="預覽放大"></div>
+ <div class="panel" id="askPanel" style="display:none">
+  <h2>打一句</h2>
   <textarea id="question" placeholder="例如：冷氣閃橙燈係咩意思？"></textarea>
-  <div class="row" style="justify-content:flex-start">
-   <button class="primary" id="ask">生成理解卡</button>
-  </div>
-  <p class="muted" id="quality">未有相片。免費理解經第三方 AI 處理，唔好影敏感資料。</p>
+  <div class="row" style="justify-content:flex-start"><button class="primary" id="ask">生成理解卡</button></div>
  </div>
-
  <article class="panel result" id="result">
   <span class="badge" id="resultBadge">AI 理解</span>
   <h2 id="rTitle" style="margin-top:14px"></h2>
@@ -259,6 +240,8 @@ textarea{min-height:78px;resize:vertical}
   </div>
  </article>
 
+ <div class="section"><h2>你記住嘅嘢</h2><span id="homeCount"></span></div>
+ <div id="homeTimeline"></div>
  <div class="section"><h2>主畫面</h2></div>
  <div class="grouplist">
   <div class="gitem"><span class="gicon"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 15v4a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-4"/></svg></span><span class="grow"><b>加入 iPhone 主畫面</b><small>Safari 分享 → 加入主畫面 → 加入，全屏當 App 用</small></span></div>
@@ -310,14 +293,19 @@ textarea{min-height:78px;resize:vertical}
 </section>
 </main>
 
+<div class="glass actiondock" id="actionDock">
+ <button class="main" id="shoot"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 20H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 8z"/><circle cx="12" cy="13.5" r="3.5"/></svg>影相</button>
+ <button id="upload"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 3.5 3.5L16 13l4 4"/></svg>上載相</button>
+ <button id="voice"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg>講一句</button>
+ <button id="typeBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h8"/></svg>打一句</button>
+</div>
 <div class="dock">
  <nav class="glass tabbar" id="tabbar">
   <span class="thumb" id="thumb"></span>
   <button data-page="home" class="active"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>理解</button>
   <button data-page="memory"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>記憶</button>
-  <button data-page="settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>設定</button>
+  <button data-page="settings"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/></svg>設定</button>
  </nav>
- <button class="shootpill" id="dockShoot"><span class="ring"></span>影相理解</button>
 </div>
 
 <script>
@@ -329,23 +317,21 @@ applyTheme(document.documentElement.dataset.theme||'auto');
 document.querySelectorAll('#themeSeg button').forEach(b=>b.onclick=()=>{const t=b.dataset.themeVal;try{localStorage.setItem('understander-theme',t)}catch(e){}applyTheme(t)});
 /* 分頁 */
 function moveThumb(){const b=document.querySelector('.tabbar button.active'),t=$('thumb');if(!b)return;t.style.left=b.offsetLeft+'px';t.style.width=b.offsetWidth+'px'}
-function goPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(moveThumb)}
+function goPage(p){$('actionDock').style.display=p==='home'?'grid':'none';document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tabbar button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'});requestAnimationFrame(moveThumb)}
 document.querySelectorAll('.tabbar button').forEach(b=>b.onclick=()=>goPage(b.dataset.page));
 window.addEventListener('resize',moveThumb);requestAnimationFrame(moveThumb);setTimeout(moveThumb,300);
 $('toolSearch').onclick=()=>{goPage('memory');setTimeout(()=>$('search').focus(),400)};
 $('toolSettings').onclick=()=>goPage('settings');
-$('startBtn').onclick=()=>$('captureSec').scrollIntoView({behavior:'smooth'});
+
 let imgData='',lastCard=null,enhanced=false;
 function shoot(){$('photo').click()}
 function upload(){$('photoLib').click()}
-$('shoot').onclick=shoot;$('dockShoot').onclick=()=>{goPage('home');setTimeout(shoot,250)};
+$('shoot').onclick=()=>{goPage('home');shoot()};
 $('upload').onclick=upload;$('again').onclick=shoot;
-$('typeBtn').onclick=()=>{$('askPanel').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('question').focus(),450)};
-function applyImg(){const p=$('preview');p.style.transform='scale('+($('zoom').value/100)+')';p.style.filter=enhanced?'contrast(1.22) saturate(1.1) brightness(1.05)':'contrast(1.08)';$('zoomVal').textContent=$('zoom').value+'%'}
+$('typeBtn').onclick=()=>{goPage('home');const a=$('askPanel');a.style.display=a.style.display==='none'?'block':'none';if(a.style.display==='block'){a.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('question').focus(),350)}};
+function applyImg(){const p=$('preview');p.style.transform='scale('+($('zoom').value/100)+')';p.style.filter='contrast(1.08)';$('zoomVal').textContent=$('zoom').value+'%'}
 $('zoom').oninput=applyImg;
-$('enhanceBtn').onclick=()=>{enhanced=!enhanced;$('enhanceBtn').textContent=enhanced?'取消增強':'增強清晰度';applyImg()};
-$('resetImg').onclick=()=>{$('zoom').value=100;enhanced=false;$('enhanceBtn').textContent='增強清晰度';applyImg()};
-function onPhoto(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{imgData=r.result;const p=$('preview');p.src=imgData;p.style.display='block';$('focusText').style.display='none';document.querySelector('.scan').style.display='none';$('enhance').style.display='block';$('zoom').value=100;enhanced=false;applyImg();const im=new Image();im.onload=()=>{const low=im.width<900;$('quality').textContent='相片 '+im.width+'×'+im.height+'。'+(low?'像素偏低，建議行近補影近鏡；細字同金額唔好亂估。可用上面裁切放大睇清楚。':'像素足夠，理解緊…');makeCard('相片入面嘅物件')};im.src=imgData};r.readAsDataURL(f)}
+function onPhoto(e){const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{const max=1280,sc=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);imgData=c.toDataURL('image/jpeg',.88);URL.revokeObjectURL(url);$('preview').src=imgData;$('previewRow').style.display='flex';$('enhance').style.display='block';$('zoom').value=100;applyImg();$('quality').textContent='相片 '+im.width+'×'+im.height+(im.width<900?'，像素偏低，細字唔好亂估。':'，AI 理解緊…');makeCard('請按類別詳細理解呢張相：生物講品種特徵狀態習性留意；物品講係咩有咩用，可以使用就講使用方式；文件講重點期限下一步；食物講成分保存；如此類推，唔准空泛。')};im.src=url}
 $('photo').onchange=onPhoto;$('photoLib').onchange=onPhoto;
 function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('呢個瀏覽器暫時唔支援語音輸入，請打一句。');return}const r=new SR();r.lang='yue-Hant-HK';r.onresult=e=>{$('question').value=e.results[0][0].transcript;makeCard($('question').value)};r.onerror=()=>alert('聽唔清，請再講一次或者打一句。');r.start()}
 $('voice').onclick=voice;
@@ -379,7 +365,8 @@ function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;',
 function tcard(o,editable){
  return '<div class="titem"><div class="tcard"><span class="thumbimg"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/></svg></span>'
  +'<span class="tbody"><span class="ttime">'+esc(o.x.time)+'</span><span class="ttitle" style="display:block">'+esc(o.x.title)+'</span>'
- +'<span class="tsub" style="display:block">'+esc(o.x.next||o.x.what||'')+'</span>'
+ +'<span class="tsub" style="display:block">'+esc(o.x.what||'')+'</span>'
+ +'<span class="tsub" style="display:block;margin-top:4px"><b>下一步：</b>'+esc(o.x.next||'')+'</span>'
  +'<span class="tag'+(o.x.conf==='睇唔清'?' blue':'')+'">信心 '+esc(o.x.conf)+'</span></span>'
  +(editable?'<span style="display:flex;flex-direction:column;flex:none"><button class="editbtn" data-edit="'+o.i+'">改</button><button class="danger" data-del="'+o.i+'">刪</button></span>':'')
  +'</div></div>';
