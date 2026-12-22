@@ -16,62 +16,69 @@
 html{color-scheme:dark}
 body{margin:0;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang HK","Helvetica Neue",sans-serif;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;background:#22343a}
 /* 全屏模糊背景：抽象柔和色塊，模擬家居 App 相片背景透出 */
-.bg{position:fixed;inset:-60px;z-index:0;background:
- radial-gradient(55% 38% at 18% 8%,rgba(168,199,205,.95),transparent 70%),
- radial-gradient(50% 34% at 88% 16%,rgba(94,122,128,.9),transparent 72%),
- radial-gradient(62% 42% at 72% 52%,rgba(196,164,138,.85),transparent 70%),
- radial-gradient(48% 36% at 12% 68%,rgba(88,116,84,.9),transparent 72%),
- radial-gradient(70% 46% at 50% 102%,rgba(58,72,78,.95),transparent 75%),
- linear-gradient(165deg,#5d767c 0%,#8aa3a4 26%,#b8a894 52%,#6d7f72 76%,#33454c 100%);
- filter:blur(38px) saturate(1.25);transform:scale(1.15)}
+.bg{position:fixed;inset:-40px;z-index:0;background:
+ radial-gradient(38% 22% at 22% 12%,rgba(214,226,228,.95),transparent 70%),
+ radial-gradient(30% 18% at 82% 8%,rgba(70,92,102,.95),transparent 72%),
+ radial-gradient(42% 26% at 68% 38%,rgba(188,168,150,.9),transparent 70%),
+ radial-gradient(34% 24% at 14% 58%,rgba(96,122,92,.92),transparent 72%),
+ radial-gradient(46% 30% at 58% 78%,rgba(172,150,132,.88),transparent 72%),
+ radial-gradient(60% 34% at 50% 104%,rgba(34,46,52,.98),transparent 78%),
+ repeating-linear-gradient(93deg,rgba(255,255,255,.10) 0 2px,transparent 2px 26px),
+ repeating-linear-gradient(4deg,rgba(0,0,0,.10) 0 2px,transparent 2px 34px),
+ linear-gradient(168deg,#465e66 0%,#7d9494 24%,#a99a88 48%,#667a6a 72%,#26363e 100%);
+ filter:blur(17px) saturate(1.32) contrast(1.06);transform:scale(1.12)}
 .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,18,22,.34),rgba(10,18,22,.06) 30%,rgba(10,18,22,.10) 62%,rgba(8,14,17,.42))}
-.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 20px calc(118px + env(safe-area-inset-bottom))}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(104px + env(safe-area-inset-bottom))}
 /* 液態玻璃通用 */
 .glass{background:linear-gradient(145deg,rgba(255,255,255,.20),rgba(255,255,255,.07) 45%,rgba(255,255,255,.12));
  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
- border:.5px solid rgba(255,255,255,.38);
- box-shadow:0 18px 44px rgba(6,14,18,.30),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.18)}
-.darkglass{background:linear-gradient(150deg,rgba(38,48,52,.62),rgba(24,32,36,.55) 55%,rgba(40,50,52,.58));
+ border:.5px solid rgba(255,255,255,.30);
+ box-shadow:0 12px 32px rgba(6,14,18,.24),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.18)}
+.darkglass{background:linear-gradient(150deg,rgba(34,42,46,.56),rgba(22,30,34,.50) 55%,rgba(36,44,46,.53));
  -webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
- border:.5px solid rgba(255,255,255,.22);
- box-shadow:0 16px 38px rgba(6,14,18,.28),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08)}
+ border:.5px solid rgba(255,255,255,.17);
+ box-shadow:0 10px 28px rgba(6,14,18,.22),inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(255,255,255,.08)}
+.bg:before{content:"";position:absolute;inset:0;background:
+ linear-gradient(90deg,transparent 0 12%,rgba(255,255,255,.20) 12% 20%,transparent 20% 34%,rgba(0,0,0,.16) 34% 43%,transparent 43% 61%,rgba(255,255,255,.15) 61% 72%,transparent 72% 86%,rgba(0,0,0,.14) 86% 93%,transparent 93%),
+ linear-gradient(180deg,rgba(0,0,0,.20) 0 9%,transparent 9% 22%,rgba(255,255,255,.13) 22% 27%,transparent 27% 55%,rgba(0,0,0,.13) 55% 63%,transparent 63% 82%,rgba(0,0,0,.22) 82%)}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:active{transform:scale(.965)}
 button{transition:transform .35s cubic-bezier(.2,1.6,.36,1),background .25s}
 /* 頂部右上膠囊工具列 */
-.toolbar{display:flex;justify-content:flex-end;margin-bottom:26px}
-.toolcapsule{display:flex;align-items:center;gap:4px;padding:7px 10px;border-radius:999px}
-.toolcapsule button{width:52px;height:40px;display:grid;place-items:center;border-radius:999px}
+.toolbar{display:flex;justify-content:flex-end;margin-bottom:34px}
+.toolcapsule{display:flex;align-items:center;gap:2px;padding:5px 8px;border-radius:999px}
+.toolcapsule button{width:50px;height:38px;display:grid;place-items:center;border-radius:999px}
 .toolcapsule button:active{background:rgba(255,255,255,.18)}
 .toolcapsule svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-h1{font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.015em;margin:0 0 20px;text-shadow:0 2px 22px rgba(0,0,0,.28)}
-.date{font-size:15px;font-weight:600;color:rgba(255,255,255,.78);margin-bottom:4px}
+h1{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.02em;margin:0 0 16px;text-shadow:0 1px 18px rgba(0,0,0,.32)}
+.date{display:none}
 /* 橫向膠囊狀態掣 */
-.pills{display:flex;gap:10px;overflow-x:auto;padding:2px 20px 6px;margin:0 -20px 8px;scrollbar-width:none}
+.pills{display:flex;gap:9px;overflow-x:auto;padding:2px 16px 4px;margin:0 -16px 4px;scrollbar-width:none}
 .pills::-webkit-scrollbar{display:none}
-.pill{flex:none;display:flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;text-align:left}
+.pill{flex:none;display:flex;align-items:center;gap:9px;padding:9px 16px 9px 12px;border-radius:999px;text-align:left;min-height:54px}
 .pill .ic{width:30px;height:30px;display:grid;place-items:center}
 .pill svg{width:27px;height:27px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pill b{display:block;font-size:16px;font-weight:700;line-height:1.15}
-.pill span{display:block;font-size:14px;color:rgba(255,255,255,.72);line-height:1.2}
+.pill b{display:block;font-size:15px;font-weight:600;line-height:1.18}
+.pill span{display:block;font-size:13px;color:rgba(255,255,255,.74);line-height:1.2}
 /* 區段標題 */
-.section{display:flex;align-items:center;gap:5px;margin:30px 0 14px;font-size:24px;font-weight:800;letter-spacing:-.01em;text-shadow:0 1px 14px rgba(0,0,0,.25)}
+.section{display:flex;align-items:center;gap:4px;margin:27px 0 12px;font-size:22px;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 14px rgba(0,0,0,.28)}
 .section svg{width:17px;height:17px;stroke:rgba(255,255,255,.65);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:3px}
 /* 場景橫向卡 */
-.scenes{display:flex;gap:12px;overflow-x:auto;padding:2px 20px 8px;margin:0 -20px;scrollbar-width:none}
+.scenes{display:flex;gap:10px;overflow-x:auto;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none}
 .scenes::-webkit-scrollbar{display:none}
-.scene{flex:none;width:212px;height:84px;border-radius:26px;display:flex;align-items:center;gap:14px;padding:0 20px;text-align:left;font-size:19px;font-weight:700}
-.scene svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scene{flex:none;width:174px;height:66px;border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 18px;text-align:left;font-size:17px;font-weight:600}
+.scene svg{width:31px;height:31px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .scene.on{background:linear-gradient(150deg,#fff,#f2f2f4);color:#1c1c1e;border-color:rgba(255,255,255,.9)}
 .scene.on svg{stroke:#ff9500}
 /* 常用項目雙欄卡 */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{border-radius:28px;padding:18px;min-height:118px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.tile .disc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-.tile .disc svg{width:29px;height:29px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tile small{display:block;font-size:15px;color:rgba(255,255,255,.72);font-weight:500}
-.tile b{display:block;font-size:19px;font-weight:700;line-height:1.25}
-.tile .st{display:block;font-size:16px;color:rgba(255,255,255,.72)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:24px;padding:14px 15px;min-height:88px;text-align:left;display:flex;flex-direction:row;align-items:center;gap:12px}
+.tile .disc{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.30);box-shadow:inset 0 1px 0 rgba(255,255,255,.20);flex:none}
+.tile .disc svg{width:25px;height:25px;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile small{display:block;font-size:13px;color:rgba(255,255,255,.74);font-weight:500;line-height:1.25}
+.tile b{display:block;font-size:17px;font-weight:600;line-height:1.28;white-space:nowrap}
+.tile .st{display:block;font-size:14px;color:rgba(255,255,255,.74);line-height:1.25}
 .tile.on{background:linear-gradient(150deg,#ffffff,#f0f0f3);color:#1c1c1e}
 .tile.on small,.tile.on .st{color:#6e6e73}
 .tile.on .disc{background:#ffcc02;box-shadow:0 6px 18px rgba(255,204,2,.45)}
@@ -101,7 +108,7 @@ h1{font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.015em;margin
 /* 輸入同結果卡 */
 .panel{border-radius:30px;padding:22px;margin-top:14px}
 .panel h2{margin:0 0 12px;font-size:22px;font-weight:800;letter-spacing:-.01em}
-textarea,input[type=text],input[type=search]{width:100%;border:.5px solid rgba(255,255,255,.22);border-radius:20px;padding:15px 17px;font:inherit;font-size:17px;background:rgba(10,16,20,.34);color:#fff;outline:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+textarea,input[type=text],input[type=search]{width:100%;border:.5px solid rgba(255,255,255,.17);border-radius:20px;padding:15px 17px;font:inherit;font-size:17px;background:rgba(10,16,20,.34);color:#fff;outline:none;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 textarea{min-height:82px;resize:vertical}
 ::placeholder{color:rgba(255,255,255,.52)}
 .muted{color:rgba(255,255,255,.76);line-height:1.6;font-size:15px}
@@ -128,16 +135,16 @@ textarea{min-height:82px;resize:vertical}
 .danger{color:#ff6961;font-weight:700;font-size:16px;flex:none}
 .page{display:none}.page.active{display:block;animation:rise .5s cubic-bezier(.2,1.35,.36,1)}
 /* 底部液態玻璃浮動分頁列 */
-.tabbar{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(430px,calc(100% - 44px));display:flex;padding:6px;border-radius:999px}
-.tabbar button{flex:1;padding:9px 4px 7px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;color:rgba(255,255,255,.92);position:relative;z-index:1}
-.tabbar svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.tabbar .thumb{position:absolute;top:6px;bottom:6px;border-radius:999px;background:linear-gradient(150deg,rgba(28,36,40,.78),rgba(18,26,30,.72));border:.5px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 24px rgba(0,0,0,.3);transition:left .5s cubic-bezier(.2,1.45,.36,1),width .5s cubic-bezier(.2,1.45,.36,1)}
+.tabbar{position:fixed;z-index:9;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(326px,calc(100% - 56px));display:flex;padding:5px;border-radius:999px}
+.tabbar button{flex:1;padding:7px 4px 6px;border-radius:999px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;font-weight:600;color:rgba(255,255,255,.94);position:relative;z-index:1}
+.tabbar svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabbar .thumb{position:absolute;top:5px;bottom:5px;border-radius:999px;background:linear-gradient(150deg,rgba(24,32,36,.72),rgba(14,22,26,.66));border:.5px solid rgba(255,255,255,.20);box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 8px 20px rgba(0,0,0,.26);transition:left .5s cubic-bezier(.2,1.45,.36,1),width .5s cubic-bezier(.2,1.45,.36,1)}
 .tabbar button.active{color:#ff9f0a}
 @media(min-width:700px){h1{font-size:46px}}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
+<div class="bg" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
 <main class="wrap">
 
 <section id="home" class="page active">
@@ -151,7 +158,7 @@ textarea{min-height:82px;resize:vertical}
  <h1>AI 隨身理解器</h1>
 
  <div class="pills">
-  <button class="darkglass pill" data-go="shoot"><span class="ic"><svg viewBox="0 0 24 24" stroke="#64d2ff"><path d="M4 8h9a3 3 0 1 0-3-3M3 12h13a3 3 0 1 1-3 3M4 16h7"/></svg></span><span><b>影相理解</b><span>見到就影低</span></span></button>
+  <button class="darkglass pill" data-go="shoot"><span class="ic"><svg viewBox="0 0 24 24" stroke="#64d2ff"><path d="M4 8a2 2 0 0 1 2-2h2l2-2.5h4L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.6"/></svg></span><span><b>影相理解</b><span>見到就影低</span></span></button>
   <button class="darkglass pill" data-go="voice"><span class="ic"><svg viewBox="0 0 24 24" stroke="#ffd60a"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><span><b>講一句</b><span>唔使打字</span></span></button>
   <button class="darkglass pill" data-go="memory"><span class="ic"><svg viewBox="0 0 24 24" stroke="#30d5c8"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><span><b>個人記憶</b><span id="memCount">存喺手機</span></span></button>
   <button class="darkglass pill" data-go="settings"><span class="ic"><svg viewBox="0 0 24 24" stroke="#bf5af2"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><span><b>示範版</b><span>未接真 AI</span></span></button>
